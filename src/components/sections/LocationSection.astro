@@ -1,0 +1,138 @@
+---
+import { venue } from "../../config/venue";
+---
+
+<section id="location" class="location">
+  <div class="container-editorial location-grid">
+    <div class="location-copy" data-reveal-scroll data-reveal-group="location">
+      <p class="eyebrow">Find Us</p>
+      <h2 class="location-title">Getting here.</h2>
+      <span class="threshold-rule location-rule" data-revealed="true"></span>
+
+      <address class="location-address">
+        {venue.contact.address.line1}<br />
+        {venue.contact.address.line2}
+      </address>
+
+      <dl class="location-facts">
+        <div>
+          <dt>Nearby landmarks</dt>
+          <dd>PLACEHOLDER — to be confirmed by the venue team.</dd>
+        </div>
+        <div>
+          <dt>Nearest airport</dt>
+          <dd>PLACEHOLDER — distance and travel time to be confirmed.</dd>
+        </div>
+        <div>
+          <dt>Nearest railway station</dt>
+          <dd>PLACEHOLDER — distance and travel time to be confirmed.</dd>
+        </div>
+      </dl>
+
+      <a
+        href={venue.contact.mapsUrl || "#"}
+        class="location-directions"
+        aria-disabled={!venue.contact.mapsUrl}
+      >
+        Get Directions →
+      </a>
+    </div>
+
+    <div class="location-map" data-reveal-scroll data-reveal-group="location">
+      <img
+        src="/media/placeholders/location-map.svg"
+        alt="Placeholder map graphic — replace with an embedded Google Map once the venue location is confirmed"
+        loading="lazy"
+      />
+    </div>
+  </div>
+</section>
+
+<style>
+  .location {
+    background-color: var(--color-stone-100);
+    padding-block: 5rem;
+  }
+
+  @media (min-width: 1024px) {
+    .location {
+      padding-block: 7rem;
+    }
+  }
+
+  .location-grid {
+    display: grid;
+    gap: 3rem;
+  }
+
+  @media (min-width: 1024px) {
+    .location-grid {
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 5rem;
+      align-items: center;
+    }
+  }
+
+  .location-title {
+    font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+    color: var(--color-navy-900);
+    margin-top: 0.75rem;
+  }
+
+  .location-rule {
+    margin-top: 1.5rem;
+    margin-bottom: 1.75rem;
+    max-width: 8rem;
+  }
+
+  .location-address {
+    font-style: normal;
+    color: var(--color-navy-800);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  .location-facts {
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+
+  .location-facts dt {
+    font-size: 0.75rem;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--color-gold-500);
+  }
+
+  .location-facts dd {
+    margin: 0.3rem 0 0;
+    color: var(--color-navy-700);
+    font-size: 0.9375rem;
+  }
+
+  .location-directions {
+    display: inline-block;
+    margin-top: 2.25rem;
+    color: var(--color-navy-900);
+    font-size: 0.9375rem;
+    text-decoration: none;
+    border-bottom: 1px solid var(--color-navy-900);
+    padding-bottom: 0.2rem;
+    transition: color 0.3s ease, border-color 0.3s ease;
+  }
+
+  .location-directions:hover {
+    color: var(--color-gold-500);
+    border-color: var(--color-gold-500);
+  }
+
+  .location-map img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    display: block;
+  }
+</style>

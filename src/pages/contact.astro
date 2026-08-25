@@ -1,0 +1,148 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Navigation from "../components/Navigation.astro";
+import Footer from "../components/Footer.astro";
+import PageIntro from "../components/ui/PageIntro.astro";
+import ContactForm from "../components/ContactForm.tsx";
+import { venue, telHref, waHref } from "../config/venue";
+---
+
+<BaseLayout
+  title={`Contact ${venue.name} | Make an Enquiry`}
+  description={`Make an enquiry with ${venue.name} — phone, WhatsApp, email, or the form below.`}
+>
+  <Navigation />
+  <main>
+    <PageIntro
+      eyebrow="Contact"
+      heading="Begin planning your event."
+      image="/media/placeholders/gallery-02.svg"
+      alt="Placeholder image of a venue detail — replace with real photography"
+    />
+
+    <section class="contact-section">
+      <div class="container-editorial contact-grid">
+        <div id="enquiry" class="contact-form-col" data-reveal-scroll data-reveal-group="contact">
+          <p class="eyebrow">Make an Enquiry</p>
+          <h2 class="contact-heading">Tell us about your occasion.</h2>
+          <span class="threshold-rule contact-rule" data-revealed="true"></span>
+          <ContactForm client:load toEmail={venue.contact.email} />
+        </div>
+
+        <div class="contact-info-col" data-reveal-scroll data-reveal-group="contact">
+          <div class="contact-info-block">
+            <p class="eyebrow">Speak With Us</p>
+            <a href={telHref(venue.contact.phone)} class="contact-info-value">
+              {venue.contact.phone}
+            </a>
+            <a href={telHref(venue.contact.phoneSecondary)} class="contact-info-value">
+              {venue.contact.phoneSecondary}
+            </a>
+            <a href={waHref(venue.contact.whatsapp)} class="contact-info-value">
+              WhatsApp
+            </a>
+            <a href={`mailto:${venue.contact.email}`} class="contact-info-value">
+              {venue.contact.email}
+            </a>
+          </div>
+
+          <div class="contact-info-block">
+            <p class="eyebrow">Visit</p>
+            <address class="contact-address">
+              {venue.contact.address.line1}<br />
+              {venue.contact.address.line2}
+            </address>
+            <a
+              href={venue.contact.mapsUrl || "#"}
+              class="contact-info-value"
+              aria-disabled={!venue.contact.mapsUrl}
+            >
+              Get Directions →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .contact-section {
+    background-color: var(--color-stone-100);
+    padding-block: 5rem 7rem;
+  }
+
+  .contact-grid {
+    display: grid;
+    gap: 3.5rem;
+  }
+
+  /* Target for the "Make an Enquiry" nav CTA (#enquiry) — offset so the
+     fixed navigation never covers the form heading on jump/scroll. */
+  #enquiry {
+    scroll-margin-top: 6.5rem;
+  }
+
+  @media (min-width: 1024px) {
+    .contact-grid {
+      grid-template-columns: 1.3fr 0.85fr;
+      gap: 6rem;
+    }
+  }
+
+  .contact-heading {
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    color: var(--color-navy-900);
+    margin-top: 0.75rem;
+  }
+
+  .contact-rule {
+    margin-top: 1.5rem;
+    margin-bottom: 2.5rem;
+    max-width: 8rem;
+  }
+
+  .contact-info-col {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+    padding-top: 0.25rem;
+  }
+
+  @media (min-width: 1024px) {
+    .contact-info-col {
+      padding-top: 4.75rem;
+      border-left: 1px solid var(--color-stone-300);
+      padding-left: 3rem;
+    }
+  }
+
+  .contact-info-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .contact-info-value {
+    color: var(--color-navy-900);
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    text-decoration: none;
+    width: fit-content;
+    border-bottom: 1px solid transparent;
+    transition: color 0.3s ease, border-color 0.3s ease;
+  }
+
+  .contact-info-value:hover {
+    color: var(--color-gold-500);
+    border-color: var(--color-gold-500);
+  }
+
+  .contact-address {
+    font-style: normal;
+    color: var(--color-navy-700);
+    line-height: 1.6;
+    font-size: 0.9375rem;
+  }
+</style>

@@ -1,0 +1,69 @@
+---
+---
+<script>
+  import gsap from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const prefersReduced = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  const initReveals = () => {
+    const groups = new Map<string, HTMLElement[]>();
+
+    document
+      .querySelectorAll<HTMLElement>("[data-reveal-scroll]")
+      .forEach((el) => {
+        const group = el.dataset.revealGroup ?? el.id ?? Math.random().toString(36);
+        if (!groups.has(group)) groups.set(group, []);
+        groups.get(group)!.push(el);
+      });
+
+    if (prefersReduced) {
+      // Content is already visible by default (no inline hidden state) —
+      // nothing to do, which is exactly the reduced-motion requirement.
+      return;
+    }
+
+    groups.forEach((els) => {
+      gsap.set(els, { opacity: 0, y: 22 });
+      ScrollTrigger.batch(els, {
+        start: "top 88%",
+        once: true,
+        onEnter: (batch) =>
+          gsap.to(batch, {
+            opacity: 1,
+            y: 0,
+            duration: 0.9,
+            ease: "power2.out",
+            stagger: 0.12,
+          }),
+      });
+    });
+
+    // Very subtle parallax on large media blocks — disabled entirely
+    // under reduced motion above.
+    document
+      .querySelectorAll<HTMLElement>("[data-parallax]")
+      .forEach((el) => {
+        gsap.to(el, {
+          yPercent: 6,
+          ease: "none",
+          scrollTrigger: {
+            trigger: el,
+            start: "top bottom",
+            end: "bottom top",
+            scrub: true,
+          },
+        });
+      });
+  };
+
+  if (document.readyState === "complete") {
+    initReveals();
+  } else {
+    window.addEventListener("load", initReveals);
+  }
+</script>

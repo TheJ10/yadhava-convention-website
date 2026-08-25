@@ -1,0 +1,38 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Navigation from "../components/Navigation.astro";
+import Footer from "../components/Footer.astro";
+import PageIntro from "../components/ui/PageIntro.astro";
+import Gallery from "../components/Gallery.tsx";
+import { venue, galleryImages, galleryCategories } from "../config/venue";
+---
+
+<BaseLayout
+  title={`${venue.name} | Gallery`}
+  description={`Photographs of ${venue.name} — the venue, weddings, events, dining, and architecture.`}
+>
+  <Navigation />
+  <main>
+    <PageIntro
+      eyebrow="Gallery"
+      heading="The property, in detail."
+      support="Placeholder photography — replace each image in /public/media/placeholders with the client's real photographs when available."
+      image="/media/placeholders/gallery-05.svg"
+      alt="Placeholder image of an event setup — replace with real photography"
+    />
+
+    <section class="gallery-section">
+      <div class="container-editorial">
+        <Gallery client:load images={galleryImages} categories={galleryCategories} />
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .gallery-section {
+    background-color: var(--color-stone-100);
+    padding-block: 4rem 6rem;
+  }
+</style>

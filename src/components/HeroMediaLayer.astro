@@ -1,0 +1,116 @@
+---
+import type { HeroMediaSource } from "../config/venue";
+
+interface Props {
+  media: HeroMediaSource;
+  /** Which breakpoint this layer is shown at. "single" = shown at all
+   * sizes (used when no separate mobile asset is configured). */
+  variant: "desktop" | "mobile" | "single";
+}
+
+const { media, variant } = Astro.props;
+const isPrimary = variant !== "mobile"; // desktop/single are the default/first-painted layer
+---
+
+<div class={`hero-media-layer hero-media-${variant}`} aria-hidden="true">
+  {
+    media.type === "video" && (
+      <video
+        class="hero-media-el"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload={isPrimary ? "auto" : "none"}
+        poster={media.poster}
+      >
+        {media.sources.map((s) => (
+          <source src={s.src} type={s.type} />
+        ))}
+      </video>
+    )
+  }
+
+  {
+    media.type === "image" && (
+      <img
+        class="hero-media-el"
+        src={media.src}
+        alt={isPrimary ? media.alt : ""}
+        fetchpriority={isPrimary ? "high" : "low"}
+        loading={isPrimary ? "eager" : "lazy"}
+      />
+    )
+  }
+
+  {
+    media.type === "sequence" && (
+      <div class="hero-sequence" data-interval={media.intervalMs}>
+        {media.images.map((img, i) => (
+          <img
+            class="hero-media-el hero-sequence-frame"
+            src={img.src}
+            alt={isPrimary && i === 0 ? img.alt : ""}
+            data-active={i === 0 ? "true" : "false"}
+            fetchpriority={isPrimary && i === 0 ? "high" : "low"}
+            loading={i === 0 ? "eager" : "lazy"}
+          />
+        ))}
+      </div>
+    )
+  }
+</div>
+
+<style>
+  .hero-media-layer {
+    position: absolute;
+    inset: 0;
+  }
+
+  /* Only one layer renders per device — the other is display:none, so its
+     <video>/<img> never downloads (preload="none" on the video belt-and-
+     braces this for browsers that prefetch regardless of display). */
+  .hero-media-desktop {
+    display: none;
+  }
+
+  .hero-media-mobile {
+    display: block;
+  }
+
+  .hero-media-single {
+    display: block;
+  }
+
+  @media (min-width: 768px) {
+    .hero-media-desktop {
+      display: block;
+    }
+    .hero-media-mobile {
+      display: none;
+    }
+  }
+
+  .hero-media-el {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 40%;
+  }
+
+  .hero-sequence {
+    position: absolute;
+    inset: 0;
+  }
+
+  .hero-sequence-frame {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 1.6s var(--ease-editorial);
+  }
+
+  .hero-sequence-frame[data-active="true"] {
+    opacity: 1;
+  }
+</style>

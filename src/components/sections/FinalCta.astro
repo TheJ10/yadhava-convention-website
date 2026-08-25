@@ -1,0 +1,89 @@
+---
+import { venue, telHref } from "../../config/venue";
+---
+
+<section class="final-cta">
+  <div class="container-editorial final-cta-inner">
+    <p class="eyebrow" data-reveal-scroll>Ready When You Are</p>
+    <h2 class="final-cta-heading" data-reveal-scroll>Plan your occasion.</h2>
+    <span class="threshold-rule final-cta-rule" data-revealed="true"></span>
+    <div class="final-cta-actions" data-reveal-scroll>
+      <a href={venue.enquireCta.href} class="final-cta-button">
+        {venue.enquireCta.label}
+      </a>
+      <a href={telHref(venue.contact.phone)} class="final-cta-phone">
+        {venue.contact.phone}
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .final-cta {
+    background-color: var(--color-navy-950);
+    color: var(--color-stone-100);
+    padding-block: 4rem;
+  }
+
+  @media (min-width: 1024px) {
+    .final-cta {
+      padding-block: 9rem;
+    }
+  }
+
+  .final-cta-inner {
+    text-align: center;
+    max-width: 40rem;
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .final-cta-heading {
+    font-size: clamp(1.875rem, 5vw, 3.5rem);
+    color: var(--color-gold-400);
+    margin-top: 1rem;
+  }
+
+  .final-cta-rule {
+    margin-top: 2rem;
+    max-width: 8rem;
+  }
+
+  .final-cta-actions {
+    margin-top: 2.75rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  .final-cta-button {
+    display: inline-block;
+    background-color: var(--color-gold-500);
+    color: var(--color-navy-950);
+    padding: 1rem 2.25rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+  }
+
+  .final-cta-button:hover {
+    background-color: var(--color-gold-400);
+  }
+
+  .final-cta-phone {
+    color: var(--color-stone-400);
+    font-size: 0.9375rem;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: color 0.3s ease, border-color 0.3s ease;
+  }
+
+  .final-cta-phone:hover {
+    color: var(--color-gold-300);
+    border-color: var(--color-gold-300);
+  }
+</style>

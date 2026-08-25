@@ -1,0 +1,94 @@
+---
+import { testimonials } from "../../config/venue";
+
+interface Props {
+  eyebrow?: string;
+  heading?: string;
+}
+
+const { eyebrow = "In Their Words", heading } = Astro.props;
+---
+
+<section id="testimonials" class="testimonials">
+  <div class="container-editorial">
+    <p class="eyebrow" data-reveal-scroll>{eyebrow}</p>
+    {heading && <h2 class="testimonials-heading" data-reveal-scroll>{heading}</h2>}
+    <span class="threshold-rule testimonials-rule" data-revealed="true"></span>
+
+    <div class="testimonials-list">
+      {
+        testimonials.map((t) => (
+          <figure class="testimonial" data-reveal-scroll data-reveal-group="testimonials">
+            <blockquote class="testimonial-quote">“{t.quote}”</blockquote>
+            <figcaption class="testimonial-attribution">
+              {t.name} — {t.eventType}
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<!--
+  DEMO CONTENT: the testimonials above come from src/config/venue.ts
+  (`testimonials`), where every entry is marked isDemo: true. They are
+  placeholder text for layout review, not real guest feedback, and are
+  intentionally excluded from this page's structured data / SEO markup.
+-->
+
+<style>
+  .testimonials {
+    background-color: var(--color-navy-800);
+    color: var(--color-stone-100);
+    padding-block: 3.5rem;
+  }
+
+  @media (min-width: 1024px) {
+    .testimonials {
+      padding-block: 6rem;
+    }
+  }
+
+  .testimonials-heading {
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    color: var(--color-gold-400);
+    margin-top: 0.75rem;
+    max-width: 24ch;
+  }
+
+  .testimonials-rule {
+    margin-top: 1.25rem;
+    max-width: 8rem;
+  }
+
+  .testimonials-list {
+    margin-top: 2.5rem;
+    display: grid;
+    gap: 2.25rem;
+  }
+
+  @media (min-width: 1024px) {
+    .testimonials-list {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3.5rem;
+      margin-top: 3rem;
+    }
+  }
+
+  .testimonial-quote {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    line-height: 1.45;
+    color: var(--color-stone-50);
+  }
+
+  .testimonial-attribution {
+    margin-top: 1rem;
+    font-size: 0.8125rem;
+    letter-spacing: 0.04em;
+    color: var(--color-gold-300);
+    font-style: italic;
+  }
+</style>

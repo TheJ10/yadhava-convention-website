@@ -1,0 +1,333 @@
+---
+import { heroMedia, heroContent, venue } from "../config/venue";
+import HeroMediaLayer from "./HeroMediaLayer.astro";
+---
+
+<section class="hero" aria-label="Introduction">
+  <div class="hero-media">
+    {
+      heroMedia.mobile ? (
+        <>
+          <HeroMediaLayer media={heroMedia} variant="desktop" />
+          <HeroMediaLayer media={heroMedia.mobile} variant="mobile" />
+        </>
+      ) : (
+        <HeroMediaLayer media={heroMedia} variant="single" />
+      )
+    }
+    <div class="hero-scrim" aria-hidden="true"></div>
+  </div>
+
+  <div class="hero-inner container-editorial" data-align={heroContent.align}>
+    <div class="hero-content">
+      <p class="eyebrow hero-eyebrow" data-reveal>A Venue For Weddings &amp; Celebrations</p>
+
+      <h1 class="hero-headline" data-reveal>{venue.name}</h1>
+
+      <span class="threshold-rule hero-rule" data-reveal-rule></span>
+
+      <p class="hero-support" data-reveal>
+        Weddings, receptions, and gatherings hosted across a 2.5-acre
+        property.
+      </p>
+
+      <div class="hero-actions" data-reveal>
+        <a href={venue.enquireCta.href} class="hero-cta-primary">
+          {venue.enquireCta.label}
+        </a>
+        <a href="/gallery" class="hero-cta-secondary">
+          View Gallery
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <a href="#introduction" class="scroll-indicator" aria-label="Scroll to next section">
+    <span class="scroll-indicator-line"></span>
+    <span class="eyebrow">Scroll</span>
+  </a>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    min-height: 100dvh;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    background-color: var(--color-navy-950);
+  }
+
+  .hero-media {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  /* Deliberately light scrim — the video is the hero. Only the very top
+     (nav legibility) and bottom (text legibility) are darkened; the
+     middle of the frame stays clear so the venue footage reads plainly. */
+  .hero-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-navy-950) 42%, transparent) 0%,
+      transparent 30%,
+      transparent 55%,
+      color-mix(in srgb, var(--color-navy-950) 72%, transparent) 100%
+    );
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    display: flex;
+    padding-bottom: 4rem;
+  }
+
+  @media (min-width: 768px) {
+    .hero-inner {
+      padding-bottom: 5.5rem;
+    }
+  }
+
+  /* Text position is configurable (src/config/venue.ts → heroContent.align)
+     so it can be moved once the final video composition is known. */
+  .hero-inner[data-align="left"] {
+    justify-content: flex-start;
+  }
+
+  .hero-inner[data-align="right"] {
+    justify-content: flex-end;
+  }
+
+  .hero-inner[data-align="right"] .hero-content {
+    text-align: right;
+  }
+
+  .hero-inner[data-align="right"] .hero-rule {
+    margin-left: auto;
+  }
+
+  .hero-inner[data-align="right"] .hero-actions {
+    justify-content: flex-end;
+  }
+
+  .hero-inner[data-align="center"] {
+    justify-content: center;
+  }
+
+  .hero-inner[data-align="center"] .hero-content {
+    text-align: center;
+  }
+
+  .hero-inner[data-align="center"] .hero-rule {
+    margin-inline: auto;
+  }
+
+  .hero-inner[data-align="center"] .hero-actions {
+    justify-content: center;
+  }
+
+  /* Mobile always centres, regardless of the configured desktop
+     alignment — a safer default for an unknown mobile crop. */
+  @media (max-width: 767px) {
+    .hero-inner {
+      justify-content: center !important;
+    }
+    .hero-content {
+      text-align: center !important;
+    }
+    .hero-rule {
+      margin-inline: auto !important;
+    }
+    .hero-actions {
+      justify-content: center !important;
+    }
+  }
+
+  .hero-content {
+    max-width: 30rem;
+  }
+
+  .hero-eyebrow {
+    color: var(--color-gold-300);
+    margin-bottom: 1rem;
+  }
+
+  /* The venue name is the headline — gold, per the brand direction:
+     gold is the primary text color for important information on navy. */
+  .hero-headline {
+    font-size: clamp(2rem, 5.2vw, 3.5rem);
+    color: var(--color-gold-400);
+    max-width: 16ch;
+    margin-inline: 0;
+  }
+
+  .hero-rule {
+    margin-block: 1.5rem;
+    max-width: 12rem;
+  }
+
+  .hero-support {
+    color: var(--color-stone-100);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    max-width: 32ch;
+  }
+
+  .hero-inner[data-align="right"] .hero-support,
+  .hero-inner[data-align="center"] .hero-support {
+    margin-inline: auto;
+  }
+
+  .hero-actions {
+    margin-top: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .hero-cta-primary {
+    display: inline-block;
+    color: var(--color-navy-950);
+    background-color: var(--color-gold-500);
+    padding: 0.9rem 1.75rem;
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 0.9375rem;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+  }
+
+  .hero-cta-primary:hover {
+    background-color: var(--color-gold-400);
+  }
+
+  .hero-cta-secondary {
+    color: var(--color-stone-100);
+    font-size: 0.9375rem;
+    text-decoration: none;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-stone-100) 50%, transparent);
+    padding-bottom: 0.2rem;
+    transition: color 0.3s ease, border-color 0.3s ease;
+  }
+
+  .hero-cta-secondary:hover {
+    color: var(--color-gold-300);
+    border-color: var(--color-gold-300);
+  }
+
+  .scroll-indicator {
+    position: absolute;
+    right: 1.5rem;
+    bottom: 2rem;
+    z-index: 1;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--color-stone-300);
+    text-decoration: none;
+  }
+
+  @media (min-width: 1024px) {
+    .scroll-indicator {
+      display: flex;
+    }
+  }
+
+  .scroll-indicator-line {
+    width: 1px;
+    height: 2.5rem;
+    background-color: var(--color-stone-400);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .scroll-indicator-line::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: var(--color-gold-400);
+    transform: translateY(-100%);
+    animation: scroll-line 2.4s var(--ease-editorial) infinite;
+  }
+
+  @keyframes scroll-line {
+    0% { transform: translateY(-100%); }
+    50% { transform: translateY(0); }
+    100% { transform: translateY(100%); }
+  }
+
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-reveal] {
+      opacity: 1;
+      transform: none;
+    }
+    .scroll-indicator-line::after {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  // Orchestrated hero load-in: the one deliberate animation moment on the
+  // page. Everything else on the site favours restraint.
+  const revealHero = () => {
+    const items = document.querySelectorAll<HTMLElement>(".hero [data-reveal]");
+    const rule = document.querySelector<HTMLElement>("[data-reveal-rule]");
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (prefersReduced) {
+      rule?.setAttribute("data-revealed", "true");
+      return;
+    }
+
+    items.forEach((el, i) => {
+      el.style.transition = `opacity 0.9s var(--ease-editorial), transform 0.9s var(--ease-editorial)`;
+      el.style.transitionDelay = `${180 + i * 110}ms`;
+      requestAnimationFrame(() => {
+        el.style.opacity = "1";
+        el.style.transform = "translateY(0)";
+      });
+    });
+
+    window.setTimeout(() => {
+      rule?.setAttribute("data-revealed", "true");
+    }, 550);
+  };
+
+  revealHero();
+
+  // Image-sequence cross-fade, if that media mode is active (checks both
+  // the desktop and mobile media layers).
+  document.querySelectorAll<HTMLElement>(".hero-sequence").forEach((sequence) => {
+    const interval = Number(sequence.dataset.interval ?? 6000);
+    const frames = Array.from(
+      sequence.querySelectorAll<HTMLElement>(".hero-sequence-frame")
+    );
+    let index = 0;
+    if (
+      frames.length > 1 &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      window.setInterval(() => {
+        frames[index].dataset.active = "false";
+        index = (index + 1) % frames.length;
+        frames[index].dataset.active = "true";
+      }, interval);
+    }
+  });
+</script>

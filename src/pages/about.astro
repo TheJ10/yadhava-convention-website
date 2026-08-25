@@ -1,0 +1,313 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Navigation from "../components/Navigation.astro";
+import Footer from "../components/Footer.astro";
+import PageIntro from "../components/ui/PageIntro.astro";
+import Testimonials from "../components/sections/Testimonials.astro";
+import FinalCta from "../components/sections/FinalCta.astro";
+import { venue, spaces, amenities, services } from "../config/venue";
+---
+
+<BaseLayout
+  title={`About ${venue.name}`}
+  description={`What ${venue.name} is and what it offers — a 2.5-acre venue with a ~40,000 sq. ft. mandapam for weddings, receptions, and events.`}
+>
+  <Navigation />
+  <main>
+    <PageIntro
+      eyebrow="About"
+      heading="What Yadhava Convention Centre offers."
+      image="/media/placeholders/gallery-07.svg"
+      alt="Placeholder architectural image of the venue facade — replace with real photography"
+    />
+
+    <!-- Overview: a factual introduction, not an invented origin story. -->
+    <section class="about-section">
+      <div class="container-editorial about-row">
+        <div class="about-copy" data-reveal-scroll data-reveal-group="about-1">
+          <p class="eyebrow">Overview</p>
+          <h2 class="about-heading">A venue built for occasions of scale.</h2>
+          <span class="threshold-rule about-rule" data-revealed="true"></span>
+          <p class="about-body">
+            {venue.name} opened in {venue.established} on a 2.5-acre
+            property. At its centre is a mandapam of roughly
+            40,000 sq. ft., built to hold up to around 1,000 guests —
+            alongside dedicated dining, VIP, and guest-room spaces on
+            the same property.
+          </p>
+        </div>
+        <div class="about-media" data-reveal-scroll data-reveal-group="about-1">
+          <img
+            src="/media/placeholders/gallery-08.svg"
+            alt="Placeholder architectural interior image — replace with real photography"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Scale & Spaces: the verified capacity breakdown, presented as a
+         clear list rather than narrative architecture claims we can't
+         support (no architect, material, or history detail supplied). -->
+    <section class="about-section about-section-dark">
+      <div class="container-editorial about-row about-row-reverse">
+        <div class="about-media" data-reveal-scroll data-reveal-group="about-2">
+          <img
+            src="/media/placeholders/lobby.svg"
+            alt="Placeholder image of the venue interior — replace with real photography"
+            loading="lazy"
+          />
+        </div>
+        <div class="about-copy" data-reveal-scroll data-reveal-group="about-2">
+          <p class="eyebrow">Scale &amp; Spaces</p>
+          <h2 class="about-heading">The property, by the numbers.</h2>
+          <span class="threshold-rule about-rule" data-revealed="true"></span>
+          <dl class="about-stats">
+            <div><dt>Mandapam</dt><dd>~40,000 sq. ft.</dd></div>
+            <div><dt>Guest Capacity</dt><dd>~1,000</dd></div>
+            <div><dt>Main Dining</dt><dd>600 seats</dd></div>
+            <div><dt>VIP Dining</dt><dd>100 seats</dd></div>
+            <div><dt>Rooms</dt><dd>14</dd></div>
+            <div><dt>VIP Lounge</dt><dd>50 guests</dd></div>
+            <div><dt>Parking</dt><dd>100+ vehicles</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- Occasions & Services: what's actually offered, in place of an
+         invented "philosophy" statement. -->
+    <section class="about-section">
+      <div class="container-editorial about-row">
+        <div class="about-copy" data-reveal-scroll data-reveal-group="about-3">
+          <p class="eyebrow">Occasions &amp; Services</p>
+          <h2 class="about-heading">What's hosted here.</h2>
+          <span class="threshold-rule about-rule" data-revealed="true"></span>
+          <p class="about-body">
+            The venue hosts weddings, receptions, engagements, mehandi
+            and sangeet functions, corporate events and conferences,
+            anniversaries, and religious and political functions.
+            Catering, decoration, lighting, sound, DJ/music,
+            photography &amp; videography, and event planning are
+            available alongside the space itself.
+          </p>
+          <ul class="about-tags">
+            {services.map((s) => <li>{s}</li>)}
+          </ul>
+        </div>
+        <div class="about-media" data-reveal-scroll data-reveal-group="about-3">
+          <img
+            src="/media/placeholders/main-hall.svg"
+            alt="Placeholder image of the mandapam — replace with real photography"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </section>
+
+    <section class="about-facilities">
+      <div class="container-editorial">
+        <p class="eyebrow" data-reveal-scroll>Facilities</p>
+        <h2 class="about-heading" data-reveal-scroll>What's on-site.</h2>
+        <span class="threshold-rule about-rule" data-revealed="true"></span>
+
+        <ul class="facilities-list">
+          {
+            spaces.map((space) => (
+              <li data-reveal-scroll data-reveal-group="facilities">
+                {space.name}
+              </li>
+            ))
+          }
+        </ul>
+
+        <div class="amenities-row" data-reveal-scroll>
+          <p class="amenities-label">Also on-site</p>
+          <ul class="amenities-list">
+            {amenities.map((a) => <li>{a}</li>)}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <Testimonials eyebrow="What People Say" heading="From those who've hosted here." />
+
+    <FinalCta />
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .about-section {
+    background-color: var(--color-stone-100);
+    padding-block: 3.25rem;
+  }
+
+  @media (min-width: 1024px) {
+    .about-section {
+      padding-block: 7rem;
+    }
+  }
+
+  .about-section-dark {
+    background-color: var(--color-navy-950);
+    color: var(--color-stone-100);
+  }
+
+  .about-section-dark .about-heading {
+    color: var(--color-gold-400);
+  }
+
+  .about-section-dark .about-body {
+    color: var(--color-stone-300);
+  }
+
+  .about-row {
+    display: grid;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  @media (min-width: 1024px) {
+    .about-row {
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+    }
+
+    .about-row-reverse .about-media {
+      order: 1;
+    }
+
+    .about-row-reverse .about-copy {
+      order: 2;
+    }
+  }
+
+  .about-heading {
+    font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+    color: var(--color-navy-900);
+    margin-top: 0.75rem;
+  }
+
+  .about-rule {
+    margin-top: 1.5rem;
+    margin-bottom: 1.5rem;
+    max-width: 8rem;
+  }
+
+  .about-body {
+    color: var(--color-navy-700);
+    line-height: 1.7;
+    font-size: 1.0625rem;
+    max-width: 42ch;
+  }
+
+  .about-media img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* Scale & Spaces stat grid */
+  .about-stats {
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem 2rem;
+    max-width: 26rem;
+  }
+
+  .about-stats dt {
+    font-size: 0.75rem;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--color-gold-300);
+  }
+
+  .about-stats dd {
+    margin: 0.4rem 0 0;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    color: var(--color-gold-300);
+  }
+
+  /* Occasions & Services tag list */
+  .about-tags {
+    list-style: none;
+    margin: 1.75rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 0.75rem;
+  }
+
+  .about-tags li {
+    font-size: 0.8125rem;
+    color: var(--color-navy-800);
+    padding: 0.4rem 0.85rem;
+    border: 1px solid var(--color-stone-400);
+  }
+
+  .about-facilities {
+    background-color: var(--color-stone-200);
+    padding-block: 3.25rem;
+  }
+
+  @media (min-width: 1024px) {
+    .about-facilities {
+      padding-block: 7rem;
+    }
+  }
+
+  .facilities-list {
+    list-style: none;
+    margin: 2.5rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0;
+  }
+
+  @media (min-width: 768px) {
+    .facilities-list {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .facilities-list li {
+    padding-block: 1.15rem;
+    border-top: 1px solid var(--color-stone-400);
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    color: var(--color-navy-900);
+  }
+
+  .amenities-row {
+    margin-top: 2.5rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--color-stone-400);
+  }
+
+  .amenities-label {
+    font-size: 0.75rem;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--color-gold-500);
+    margin: 0 0 1rem;
+  }
+
+  .amenities-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.75rem;
+  }
+
+  .amenities-list li {
+    font-size: 0.9375rem;
+    color: var(--color-navy-700);
+  }
+</style>

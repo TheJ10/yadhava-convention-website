@@ -1,0 +1,148 @@
+---
+import { venue, keyFacts } from "../../config/venue";
+---
+
+<section id="introduction" class="intro">
+  <div class="container-editorial">
+    <div class="intro-grid">
+      <div class="intro-copy" data-reveal-group="intro">
+        <p class="eyebrow" data-reveal-scroll>The Venue</p>
+        <h2 class="intro-heading" data-reveal-scroll>
+          A 2.5-acre property, built for occasions of scale.
+        </h2>
+        <span class="threshold-rule intro-rule" data-revealed="true"></span>
+        <p class="intro-body" data-reveal-scroll>
+          {venue.name} opened in {venue.established} on a 2.5-acre
+          property centred on a roughly 40,000 sq. ft. mandapam — built
+          to hold weddings, receptions, and gatherings of up to around
+          1,000 guests under one roof.
+        </p>
+
+        <dl class="intro-facts" data-reveal-scroll>
+          {
+            keyFacts.map((fact) => (
+              <div class="intro-fact">
+                <dt>{fact.label}</dt>
+                <dd>{fact.value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+
+      <div class="intro-media" data-reveal-scroll data-reveal-group="intro">
+        <img
+          src="/media/hero-placeholder.svg"
+          alt="Placeholder architectural illustration of the Yadhava Convention Centre mandapam — replace with real photography"
+          loading="lazy"
+        />
+        <p class="intro-caption">The mandapam, viewed from the entrance threshold.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .intro {
+    background-color: var(--color-stone-100);
+    padding-block: 3.75rem;
+  }
+
+  @media (min-width: 1024px) {
+    .intro {
+      padding-block: 9rem;
+    }
+  }
+
+  .intro-grid {
+    display: grid;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  @media (min-width: 1024px) {
+    .intro-grid {
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 5rem;
+    }
+  }
+
+  .intro-heading {
+    font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+    color: var(--color-navy-900);
+    max-width: 18ch;
+    margin-top: 0.75rem;
+  }
+
+  .intro-rule {
+    margin-block: 1.75rem;
+    max-width: 10rem;
+  }
+
+  .intro-body {
+    color: var(--color-navy-800);
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    max-width: 42ch;
+  }
+
+  /* Compact fact strip — replaces a large standalone "Venue Details"
+     section. Deliberately shows four figures, not every number we have. */
+  .intro-facts {
+    margin: 2.5rem 0 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem 2rem;
+    max-width: 30rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--color-stone-300);
+  }
+
+  @media (min-width: 640px) {
+    .intro-facts {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .intro-fact dt {
+    font-size: 0.75rem;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--color-gold-500);
+  }
+
+  .intro-fact dd {
+    margin: 0.4rem 0 0;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    color: var(--color-navy-900);
+  }
+
+  .intro-media {
+    position: relative;
+  }
+
+  .intro-media img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    display: block;
+  }
+
+  @media (min-width: 1024px) {
+    .intro-media {
+      margin-top: 4rem;
+    }
+    .intro-media img {
+      aspect-ratio: 3 / 4;
+    }
+  }
+
+  .intro-caption {
+    margin-top: 0.9rem;
+    font-size: 0.8125rem;
+    color: var(--color-navy-700);
+    font-style: italic;
+  }
+</style>

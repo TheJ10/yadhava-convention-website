@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yadhavaconventionhall.com/sitemap-index.xml

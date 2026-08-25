@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+/*
+  YADHAVA CONVENTION CENTRE — DESIGN TOKENS
+  ------------------------------------------
+  Deep royal blue + gold + warm white/cream — the client's brand
+  direction. No gradients, no glass, no neon accent.
+
+  stone — warm ivory/cream, the site's light-section base surface
+  navy  — deep royal blue, used both as dark-section backgrounds
+          (950/900/800) and as the heading/ink color on light
+          sections (900), so the two treatments read as one palette
+  gold  — the single accent; the primary text color for headings,
+          key facts, and labels on navy sections, and a restrained
+          accent (rules, labels, hover states) on light sections
+  error — muted red, form-validation feedback only
+*/
+
+@theme {
+  --color-stone-50: #FBF9F5;
+  --color-stone-100: #F4EFE6;
+  --color-stone-200: #EFEAE1;
+  --color-stone-300: #E2D9C9;
+  --color-stone-400: #C9BCA2;
+
+  /* Deep royal blue ramp — dark-section backgrounds AND the "ink" color
+     used for headings/body text on light stone backgrounds. */
+  --color-navy-950: #0A1B33;
+  --color-navy-900: #102A56;
+  --color-navy-800: #1B3766;
+  --color-navy-700: #445068;
+
+  /* Muted, refined gold — never bright yellow, never gradient-filled. */
+  --color-gold-300: #E4CE94;
+  --color-gold-400: #D8BB6C;
+  --color-gold-500: #C8A646;
+  --color-gold-600: #A8863A;
+
+  --color-error-700: #7A2E2E;
+  --color-error-500: #A23B3B;
+
+  --font-display: "Fraunces", "Iowan Old Style", ui-serif, serif;
+  --font-body: "Work Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --tracking-label: 0.16em;
+
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-stone-100);
+    color: var(--color-navy-900);
+    font-family: var(--font-body);
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.05;
+  }
+
+  /* Focus states must remain visible — never suppressed for aesthetics */
+  :focus-visible {
+    outline: 2px solid var(--color-gold-500);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background-color: var(--color-gold-400);
+    color: var(--color-navy-950);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .eyebrow {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--color-gold-500);
+  }
+
+  .container-editorial {
+    width: 100%;
+    max-width: 90rem;
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .container-editorial {
+      padding-inline: 3rem;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .container-editorial {
+      padding-inline: 5rem;
+    }
+  }
+
+  /* Signature device: the "threshold" line — a reference to the horizontal
+     lintel beam spanning a mandapam entrance. Reused as the site's one
+     recurring motif instead of icons, cards, or dividers. Gold on both
+     light and dark sections. */
+  .threshold-rule {
+    display: block;
+    height: 1px;
+    width: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      var(--color-gold-500) 12%,
+      var(--color-gold-500) 88%,
+      transparent 100%
+    );
+    transform: scaleX(0);
+    transform-origin: left center;
+  }
+
+  .threshold-rule[data-revealed="true"] {
+    transform: scaleX(1);
+    transition: transform 1.1s var(--ease-editorial);
+  }
+}

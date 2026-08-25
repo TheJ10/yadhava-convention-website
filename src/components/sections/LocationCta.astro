@@ -1,0 +1,156 @@
+---
+import { venue, telHref, waHref } from "../../config/venue";
+---
+
+<section class="location-cta">
+  <div class="container-editorial location-cta-grid">
+    <div class="lc-copy" data-reveal-scroll data-reveal-group="location-cta">
+      <p class="eyebrow">Plan Your Occasion</p>
+      <h2 class="lc-heading">Begin planning your event.</h2>
+      <span class="threshold-rule lc-rule" data-revealed="true"></span>
+      <p class="lc-body">
+        {venue.contact.address.line1}, {venue.contact.address.line2}.
+      </p>
+
+      <div class="lc-actions">
+        <a href={venue.enquireCta.href} class="lc-button">
+          {venue.enquireCta.label}
+        </a>
+        <a
+          href={venue.contact.mapsUrl || "#"}
+          class="lc-directions"
+          aria-disabled={!venue.contact.mapsUrl}
+        >
+          Get Directions →
+        </a>
+      </div>
+    </div>
+
+    <div class="lc-contact" data-reveal-scroll data-reveal-group="location-cta">
+      <p class="eyebrow">Speak With Us</p>
+      <a href={telHref(venue.contact.phone)} class="lc-contact-value">
+        {venue.contact.phone}
+      </a>
+      <a href={telHref(venue.contact.phoneSecondary)} class="lc-contact-value">
+        {venue.contact.phoneSecondary}
+      </a>
+      <a href={waHref(venue.contact.whatsapp)} class="lc-contact-value">
+        WhatsApp
+      </a>
+      <a href={`mailto:${venue.contact.email}`} class="lc-contact-value">
+        {venue.contact.email}
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .location-cta {
+    background-color: var(--color-navy-950);
+    color: var(--color-stone-100);
+    padding-block: 4rem;
+  }
+
+  @media (min-width: 1024px) {
+    .location-cta {
+      padding-block: 8rem;
+    }
+  }
+
+  .location-cta-grid {
+    display: grid;
+    gap: 3rem;
+  }
+
+  @media (min-width: 1024px) {
+    .location-cta-grid {
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 6rem;
+      align-items: end;
+    }
+  }
+
+  .lc-heading {
+    font-size: clamp(1.75rem, 4.5vw, 3.25rem);
+    color: var(--color-gold-400);
+    margin-top: 0.75rem;
+    max-width: 16ch;
+  }
+
+  .lc-rule {
+    margin-top: 1.75rem;
+    margin-bottom: 1.5rem;
+    max-width: 8rem;
+  }
+
+  .lc-body {
+    color: var(--color-stone-300);
+    font-size: 1.0625rem;
+    max-width: 34ch;
+  }
+
+  .lc-actions {
+    margin-top: 2.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.75rem;
+  }
+
+  .lc-button {
+    display: inline-block;
+    background-color: var(--color-gold-500);
+    color: var(--color-navy-950);
+    padding: 1rem 2.25rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+  }
+
+  .lc-button:hover {
+    background-color: var(--color-gold-400);
+  }
+
+  .lc-directions {
+    color: var(--color-stone-300);
+    font-size: 0.9375rem;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: color 0.3s ease, border-color 0.3s ease;
+  }
+
+  .lc-directions:hover {
+    color: var(--color-gold-300);
+    border-color: var(--color-gold-300);
+  }
+
+  .lc-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    padding-top: 0.25rem;
+  }
+
+  @media (min-width: 1024px) {
+    .lc-contact {
+      border-left: 1px solid var(--color-navy-700);
+      padding-left: 3rem;
+    }
+  }
+
+  .lc-contact-value {
+    color: var(--color-gold-300);
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    text-decoration: none;
+    width: fit-content;
+    border-bottom: 1px solid transparent;
+    transition: color 0.3s ease, border-color 0.3s ease;
+  }
+
+  .lc-contact-value:hover {
+    color: var(--color-gold-300);
+    border-color: var(--color-gold-300);
+  }
+</style>

@@ -1,0 +1,105 @@
+---
+import { venueDetails } from "../../config/venue";
+---
+
+<section id="details" class="details">
+  <div class="container-editorial">
+    <div class="details-grid">
+      <div class="details-heading">
+        <p class="eyebrow" data-reveal-scroll>At a Glance</p>
+        <h2 class="details-title" data-reveal-scroll>Venue details.</h2>
+        <span class="threshold-rule details-rule" data-revealed="true"></span>
+        <p class="details-note" data-reveal-scroll>
+          Figures below are placeholders pending confirmation from the
+          venue team — none are final.
+        </p>
+      </div>
+
+      <dl class="details-list">
+        {
+          venueDetails.map((item, i) => (
+            <div class="details-row" data-reveal-scroll data-reveal-group="details">
+              <dt class="details-label">{item.label}</dt>
+              <dd class="details-value">{item.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </div>
+</section>
+
+<style>
+  .details {
+    background-color: var(--color-stone-200);
+    padding-block: 5rem;
+  }
+
+  @media (min-width: 1024px) {
+    .details {
+      padding-block: 7rem;
+    }
+  }
+
+  .details-grid {
+    display: grid;
+    gap: 3rem;
+  }
+
+  @media (min-width: 1024px) {
+    .details-grid {
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 6rem;
+    }
+  }
+
+  .details-title {
+    font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+    color: var(--color-navy-900);
+    margin-top: 0.75rem;
+  }
+
+  .details-rule {
+    margin-top: 1.5rem;
+    max-width: 8rem;
+  }
+
+  .details-note {
+    margin-top: 1.5rem;
+    font-size: 0.875rem;
+    color: var(--color-navy-700);
+    font-style: italic;
+    max-width: 32ch;
+  }
+
+  .details-list {
+    margin: 0;
+  }
+
+  .details-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-block: 1.15rem;
+    border-top: 1px solid var(--color-stone-400);
+  }
+
+  .details-row:last-child {
+    border-bottom: 1px solid var(--color-stone-400);
+  }
+
+  .details-label {
+    font-size: 0.9375rem;
+    color: var(--color-navy-800);
+    letter-spacing: 0.01em;
+  }
+
+  .details-value {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    color: var(--color-gold-500);
+    text-align: right;
+  }
+</style>

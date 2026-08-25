@@ -1,0 +1,260 @@
+---
+import { venue, telHref } from "../config/venue";
+
+const currentPath = Astro.url.pathname;
+---
+
+<header id="site-nav" class="fixed inset-x-0 top-0 z-50" data-scrolled="false">
+  <div class="container-editorial">
+    <div class="flex items-center justify-between py-5 md:py-6">
+      <a href="/" class="nav-mark" aria-label={`${venue.name} — Home`}>
+        <img
+          src={venue.logo.src}
+          alt={venue.logo.alt}
+          width={venue.logo.width}
+          height={venue.logo.height}
+          class="nav-mark-img"
+        />
+        <span class="nav-mark-text font-display">{venue.shortName}</span>
+      </a>
+
+      <!-- Desktop links -->
+      <nav aria-label="Primary" class="hidden md:flex items-center gap-10">
+        {
+          venue.nav.map((item) => (
+            <a
+              href={item.href}
+              class="nav-link eyebrow"
+              aria-current={currentPath === item.href ? "page" : undefined}
+            >
+              {item.label}
+            </a>
+          ))
+        }
+        <a href={venue.enquireCta.href} class="nav-cta eyebrow">
+          {venue.enquireCta.label}
+        </a>
+      </nav>
+
+      <!-- Mobile trigger: a word, not a hamburger icon -->
+      <button
+        id="menu-trigger"
+        type="button"
+        class="md:hidden eyebrow nav-link"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        Menu
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile full-screen menu -->
+  <div
+    id="mobile-menu"
+    class="mobile-menu fixed inset-0 md:hidden"
+    data-open="false"
+    aria-hidden="true"
+  >
+    <div class="flex h-full flex-col justify-between px-6 pb-10 pt-24">
+      <nav aria-label="Mobile primary" class="flex flex-col gap-1">
+        {
+          venue.nav.map((item, i) => (
+            <a
+              href={item.href}
+              class="mobile-link font-display text-4xl py-3"
+              style={`transition-delay: ${i * 40}ms`}
+            >
+              {item.label}
+            </a>
+          ))
+        }
+      </nav>
+      <div class="flex flex-col gap-4">
+        <span class="threshold-rule" data-revealed="true" />
+        <a href={venue.enquireCta.href} class="eyebrow mobile-cta">
+          {venue.enquireCta.label}
+        </a>
+        <a href={telHref(venue.contact.phone)} class="text-sm text-stone-300/80">
+          {venue.contact.phone}
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+  #site-nav {
+    transition:
+      background-color 0.5s var(--ease-editorial),
+      box-shadow 0.5s var(--ease-editorial);
+    background-color: transparent;
+  }
+
+  #site-nav[data-scrolled="true"] {
+    background-color: color-mix(in srgb, var(--color-stone-100) 92%, transparent);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 1px 0 0 var(--color-stone-300);
+  }
+
+  .nav-mark {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    text-decoration: none;
+    color: var(--color-gold-400);
+    transition: color 0.5s var(--ease-editorial);
+  }
+
+  #site-nav[data-scrolled="true"] .nav-mark {
+    color: var(--color-navy-900);
+  }
+
+  /* The emblem is official artwork — sized only, never filtered, tinted,
+     or given effects (no shadow/glow/outline). */
+  .nav-mark-img {
+    height: 2.5rem;
+    width: 2.5rem;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  .nav-mark-text {
+    font-size: 1.0625rem;
+    letter-spacing: -0.01em;
+    line-height: 1;
+  }
+
+  @media (max-width: 767px) {
+    .nav-mark-img {
+      height: 2.125rem;
+      width: 2.125rem;
+    }
+    .nav-mark-text {
+      font-size: 0.9375rem;
+    }
+  }
+
+  .nav-link {
+    color: var(--color-stone-200);
+    transition: color 0.3s ease;
+    text-decoration: none;
+  }
+
+  .nav-link:hover {
+    color: var(--color-gold-300);
+  }
+
+  #site-nav[data-scrolled="true"] .nav-link {
+    color: var(--color-navy-800);
+  }
+
+  #site-nav[data-scrolled="true"] .nav-link:hover {
+    color: var(--color-gold-500);
+  }
+
+  .nav-cta {
+    color: var(--color-gold-300);
+    border: 1px solid color-mix(in srgb, var(--color-gold-300) 55%, transparent);
+    padding: 0.6rem 1.1rem;
+    transition:
+      color 0.3s ease,
+      border-color 0.3s ease,
+      background-color 0.3s ease;
+    text-decoration: none;
+  }
+
+  .nav-cta:hover {
+    background-color: var(--color-gold-500);
+    border-color: var(--color-gold-500);
+    color: var(--color-navy-950);
+  }
+
+  #site-nav[data-scrolled="true"] .nav-cta {
+    color: var(--color-gold-600);
+    border-color: var(--color-gold-500);
+  }
+
+  .mobile-menu {
+    background-color: var(--color-navy-950);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.4s var(--ease-editorial);
+  }
+
+  .mobile-menu[data-open="true"] {
+    pointer-events: auto;
+    opacity: 1;
+  }
+
+  .mobile-link {
+    color: var(--color-stone-100);
+    text-decoration: none;
+    border-bottom: 1px solid var(--color-navy-700);
+    opacity: 0;
+    transform: translateY(8px);
+    transition:
+      opacity 0.4s var(--ease-editorial),
+      transform 0.4s var(--ease-editorial);
+  }
+
+  .mobile-menu[data-open="true"] .mobile-link {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .mobile-cta {
+    color: var(--color-gold-300);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mobile-link {
+      transition: none;
+      transform: none;
+    }
+  }
+</style>
+
+<script>
+  const nav = document.getElementById("site-nav");
+  const setScrolled = () => {
+    if (!nav) return;
+    nav.dataset.scrolled = window.scrollY > 24 ? "true" : "false";
+  };
+  setScrolled();
+  window.addEventListener("scroll", setScrolled, { passive: true });
+
+  const trigger = document.getElementById("menu-trigger");
+  const menu = document.getElementById("mobile-menu");
+
+  const closeMenu = () => {
+    if (!menu || !trigger) return;
+    menu.dataset.open = "false";
+    menu.setAttribute("aria-hidden", "true");
+    trigger.setAttribute("aria-expanded", "false");
+    trigger.textContent = "Menu";
+    document.body.style.overflow = "";
+  };
+
+  const openMenu = () => {
+    if (!menu || !trigger) return;
+    menu.dataset.open = "true";
+    menu.setAttribute("aria-hidden", "false");
+    trigger.setAttribute("aria-expanded", "true");
+    trigger.textContent = "Close";
+    document.body.style.overflow = "hidden";
+  };
+
+  trigger?.addEventListener("click", () => {
+    const isOpen = menu?.dataset.open === "true";
+    isOpen ? closeMenu() : openMenu();
+  });
+
+  menu?.querySelectorAll("a").forEach((link) =>
+    link.addEventListener("click", closeMenu)
+  );
+
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeMenu();
+  });
+</script>

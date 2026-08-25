@@ -1,0 +1,62 @@
+---
+import "../styles/global.css";
+import { venue } from "../config/venue";
+import ScrollReveal from "../components/ui/ScrollReveal.astro";
+
+interface Props {
+  /** Full page title, e.g. "About Yadhava Convention Centre" — composed by the caller, not auto-suffixed here. */
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:site_name" content={venue.name} />
+
+    <!-- Fonts: Fraunces (display) + Work Sans (body/UI) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Work+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Structured data: EventVenue. Address/phone are placeholders — see
+         src/config/venue.ts. Update once the client confirms details. -->
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "EventVenue",
+      "name": venue.name,
+      "telephone": venue.contact.phone,
+      "email": venue.contact.email,
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": venue.contact.address.line1,
+        "addressLocality": venue.contact.address.line2,
+      },
+      "url": canonicalURL.toString(),
+    })} />
+  </head>
+  <body>
+    <slot />
+    <ScrollReveal />
+  </body>
+</html>

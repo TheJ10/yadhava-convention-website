@@ -1,0 +1,17 @@
+<svg viewBox="0 0 1200 1500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder image — replace with real venue photography (Architecture — Facade)">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1B3766"/>
+      <stop offset="100%" stop-color="#0A1B33"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="1500" fill="url(#bg)"/>
+  <g stroke="#C8A646" stroke-width="1.4" fill="none" opacity="0.5">
+    <path d="M 300 1380 L 300 750 Q 300 510 504 510 L 696 510 Q 900 510 900 750 L 900 1380" />
+    <line x1="216" y1="1380" x2="984" y2="1380" />
+  </g>
+  <g fill="#E4CE94" opacity="0.06">
+    <circle cx="600" cy="630" r="504"/>
+  </g>
+  <text x="600" y="1440" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="17" letter-spacing="2.5" fill="#E4CE94" opacity="0.75">PLACEHOLDER — ARCHITECTURE — FACADE</text>
+</svg>

@@ -1,0 +1,102 @@
+---
+interface Props {
+  eyebrow: string;
+  heading: string;
+  support?: string;
+  image: string;
+  alt: string;
+}
+const { eyebrow, heading, support, image, alt } = Astro.props;
+---
+
+<section class="page-intro">
+  <div class="page-intro-media" data-parallax>
+    <img src={image} alt={alt} fetchpriority="high" />
+    <div class="page-intro-scrim" aria-hidden="true"></div>
+  </div>
+  <div class="container-editorial page-intro-content">
+    <p class="eyebrow page-intro-eyebrow">{eyebrow}</p>
+    <h1 class="page-intro-heading">{heading}</h1>
+    {support && <p class="page-intro-support">{support}</p>}
+  </div>
+</section>
+
+<style>
+  .page-intro {
+    position: relative;
+    min-height: 46svh;
+    min-height: 46dvh;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    background-color: var(--color-navy-950);
+  }
+
+  @media (min-width: 768px) {
+    .page-intro {
+      min-height: 58svh;
+      min-height: 58dvh;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .page-intro {
+      min-height: 68svh;
+      min-height: 68dvh;
+    }
+  }
+
+  .page-intro-media {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .page-intro-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .page-intro-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-navy-950) 45%, transparent) 0%,
+      color-mix(in srgb, var(--color-navy-950) 75%, transparent) 100%
+    );
+  }
+
+  .page-intro-content {
+    position: relative;
+    z-index: 1;
+    padding-block: 5.5rem 2.5rem;
+    max-width: 42rem;
+  }
+
+  @media (min-width: 768px) {
+    .page-intro-content {
+      padding-block: 7rem 3.5rem;
+    }
+  }
+
+  .page-intro-eyebrow {
+    color: var(--color-gold-300);
+    margin-bottom: 1rem;
+  }
+
+  .page-intro-heading {
+    font-size: clamp(2rem, 5vw, 3.25rem);
+    color: var(--color-gold-400);
+  }
+
+  .page-intro-support {
+    margin-top: 1.1rem;
+    color: var(--color-stone-300);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    max-width: 40ch;
+  }
+</style>

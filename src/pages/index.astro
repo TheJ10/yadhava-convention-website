@@ -1,0 +1,30 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Navigation from "../components/Navigation.astro";
+import Hero from "../components/Hero.astro";
+import Introduction from "../components/sections/Introduction.astro";
+import VenueSpaces from "../components/sections/VenueSpaces.astro";
+import Experiences from "../components/sections/Experiences.astro";
+import GalleryPreview from "../components/sections/GalleryPreview.astro";
+import Testimonials from "../components/sections/Testimonials.astro";
+import LocationCta from "../components/sections/LocationCta.astro";
+import Footer from "../components/Footer.astro";
+import { venue } from "../config/venue";
+---
+
+<BaseLayout
+  title={`${venue.name} | Weddings, Events & Celebrations`}
+  description={`${venue.name} is a 2.5-acre venue for weddings, receptions, and celebrations, with a ~40,000 sq. ft. mandapam for up to 1,000 guests. Explore the spaces and make an enquiry.`}
+>
+  <Navigation />
+  <main>
+    <Hero />
+    <Introduction />
+    <VenueSpaces />
+    <Experiences />
+    <GalleryPreview />
+    <Testimonials />
+    <LocationCta />
+  </main>
+  <Footer />
+</BaseLayout>

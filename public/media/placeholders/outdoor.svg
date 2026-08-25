@@ -1,0 +1,19 @@
+<svg viewBox="0 0 1600 1000" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder image — replace with real venue photography (Outdoor Lawn)">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1B3766"/>
+      <stop offset="100%" stop-color="#0A1B33"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <g stroke="#C8A646" stroke-width="1.4" fill="none" opacity="0.5">
+    <line x1="240" y1="350" x2="1360" y2="350" />
+    <line x1="240" y1="620" x2="1360" y2="620" />
+    <line x1="240" y1="350" x2="240" y2="620" />
+    <line x1="1360" y1="350" x2="1360" y2="620" />
+  </g>
+  <g fill="#E4CE94" opacity="0.06">
+    <circle cx="800" cy="420" r="420"/>
+  </g>
+  <text x="800" y="960" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="22" letter-spacing="2.5" fill="#E4CE94" opacity="0.75">PLACEHOLDER — OUTDOOR LAWN</text>
+</svg>
